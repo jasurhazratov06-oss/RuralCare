@@ -1,0 +1,19 @@
+rules_version = '2';
+
+// Boshlang'ich (demo) qoida: faqat "kv" to'plamiga o'qish/yozishga ruxsat.
+// MUHIM: bu qoida hali ochiq — har kim yoza oladi. Bemorlarning haqiqiy
+// tibbiy ma'lumotlari kirgandan oldin quyidagilarni albatta qiling:
+//   1. Firebase Authentication yoqing (hamshiralar shaxsiy ID+kod bilan emas,
+//      haqiqiy Firebase hisobi bilan kirsin)
+//   2. Qoidalarni "faqat autentifikatsiyadan o'tganlar" ga toraytiring
+//      (masalan: allow read, write: if request.auth != null;)
+//   3. Amaliy ehtiyojga qarab har bir hamshira faqat o'z yozgan
+//      bemorlarinigina o'zgartira olishini cheklashni ko'rib chiqing.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /kv/{document=**} {
+      allow read, write: if true; // \u26a0\ufe0f Demo uchun. Productionda toraytiring.
+    }
+  }
+}
